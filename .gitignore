@@ -1,0 +1,20 @@
+@'
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Env
+.env
+.env.*
+
+# RAG artifacts
+indexes/
+outputs/
+logs/
+
+# OS/IDE
+.vscode/
+.idea/
+.DS_Store
+'@ | Set-Content .gitignore -Encoding UTF8

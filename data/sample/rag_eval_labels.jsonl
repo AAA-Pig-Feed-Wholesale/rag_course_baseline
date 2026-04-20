@@ -1,0 +1,3 @@
+{"query":"Where is Campus AI Lab based?","gold_answer":"Campus AI Lab is based in Room 708 of the Innovation Building.","gold_evidence_keywords":["Room 708","Innovation Building"]}
+{"query":"What retrieval methods are compared in Track A?","gold_answer":"Track A compares BM25 and FAISS-based dense retrieval.","gold_evidence_keywords":["BM25","FAISS-based vector retrieval"]}
+{"query":"What is the default output directory for artifacts?","gold_answer":"The default output directory is outputs/.","gold_evidence_keywords":["default output directory","outputs/"]}

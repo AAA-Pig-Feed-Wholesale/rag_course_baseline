@@ -1,0 +1,11 @@
+﻿id,question,answer,support_doc_id,support_section
+q1,Where is Campus AI Lab based?,Campus AI Lab is based in Room 708 of the Innovation Building.,rag_kb_sample,Project Overview
+q2,Who is the engineering coordinator of the lab?,The engineering coordinator is Jason Wu.,rag_kb_sample,Team Structure
+q3,What retrieval methods are compared in Track A?,"Track A compares BM25 with FAISS-based vector retrieval, covering sparse, dense, and hybrid retrieval.",rag_kb_sample,Track A: Retrieval Systems
+q4,"What file format is used most often in the document collection, and why?",Most files are stored in Markdown format because Markdown is easy to diff and easy to review in Git.,rag_kb_sample,Document Collection
+q5,How does the default Markdown chunking policy work?,"It first splits content by Markdown headings, then divides each section by sentence boundaries and maximum chunk length, with overlap applied by sentence count.",rag_kb_sample,Chunking Policy
+q6,What is the default top-k value in the retrieval pipeline?,The default top-k value is 5.,rag_kb_sample,Retrieval Pipeline
+q7,Which two generation models are used in the baseline?,The baseline generation backends are qwen-plus and deepseek-v3.2.,rag_kb_sample,Generation Models
+q8,What must every experiment log record at minimum?,"At minimum, the log records the query, retriever type, generation model, chunk settings, retrieved passages, final answer, run status, and latency.",rag_kb_sample,Logging and Reproducibility
+q9,When is the engineering sync held?,The engineering sync is held on Wednesday at 20:00.,rag_kb_sample,Meeting Schedule
+q10,What must new members do before they can access the shared experiment dashboard?,"They must read the handbook, run the baseline retrieval pipeline, and submit one short experiment note.",rag_kb_sample,Onboarding Rules

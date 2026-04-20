@@ -1,0 +1,4 @@
+RAG pipelines are usually organized into ingestion, indexing, retrieval, prompt construction, and generation.
+For reproducible experiments, keep all key parameters in configuration files instead of hardcoding values.
+Top-k retrieval is commonly set to 5 in baseline experiments.
+

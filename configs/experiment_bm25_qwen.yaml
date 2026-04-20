@@ -1,0 +1,9 @@
+retrieval:
+  type: bm25
+
+generation:
+  model: qwen-plus
+
+experiment:
+  name: exp_bm25_qwen
+

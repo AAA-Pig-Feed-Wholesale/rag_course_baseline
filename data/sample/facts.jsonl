@@ -1,0 +1,4 @@
+{"id":"fact_1","text":"BM25 is a sparse retrieval method based on token matching and term statistics.","topic":"retrieval"}
+{"id":"fact_2","text":"Dense retrieval with FAISS requires text embeddings and supports semantic search.","topic":"retrieval"}
+{"id":"fact_3","text":"A good experiment log should include timestamp, query, retriever, generator, and final answer.","topic":"experiment"}
+

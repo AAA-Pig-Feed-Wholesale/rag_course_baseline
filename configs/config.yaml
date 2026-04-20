@@ -1,0 +1,79 @@
+paths:
+  data_dir: C:\Users\19574\Desktop\course\semesterB\CS6493 Natural Language Processing\rag_course_baseline\data\sample\rag_kb_sample.md
+  output_dir: ./outputs
+  index_dir: ./indexes
+  log_dir: ./logs
+
+data:
+  extensions: [".md", ".markdown", ".txt", ".json", ".jsonl"]
+  json_text_field: text
+  json_id_field: id
+
+chunking:
+  strategy: auto
+  chunk_size_chars: 1800
+  overlap_sentences: 2
+  plain_overlap_ratio: 0.15
+  min_chunk_chars: 20
+  deduplicate: true
+  remove_reference_sections: true
+
+retrieval:
+  type: bm25
+  top_k: 5
+
+embedding:
+  provider: huggingface
+  model_name: BAAI/bge-m3
+  device: cpu
+  normalize_embeddings: true
+  batch_size: 16
+  show_progress_bar: true
+
+generation:
+  enabled: true
+  model: qwen-plus
+  variant: vanilla # vanilla | self_rag_lite
+  default_provider: qwen
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 512
+  timeout: 60
+  providers:
+    qwen:
+      base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api_key_env: DASHSCOPE_API_KEY
+    deepseek:
+      base_url: https://api.deepseek.com/v1
+      api_key_env: DEEPSEEK_API_KEY
+  model_routes:
+    qwen-plus: qwen
+    deepseek-v3.2: deepseek
+    deepseek-chat: deepseek
+
+prompt:
+  template_name: rag_qa_cn
+  max_context_chars: 8000
+  system_prompt: 你是严谨的 NLP 课程项目助教。
+
+index:
+  rebuild: false
+  show_progress: true
+  embedding_batch_size: 32
+
+logging:
+  jsonl_filename: records.jsonl
+  csv_filename: summary.csv
+  save_prompt_preview_chars: 2000
+
+experiment:
+  name: baseline_rag
+  queries_file: ./queries/sample_queries.jsonl
+  compare_retrievers: [bm25, dense]
+  compare_generators: [qwen-plus, deepseek-v3.2]
+  compare_variants: [vanilla, self_rag_lite]
+  cross_retrievers: [bm25, dense]
+  cross_generators: [qwen-plus, deepseek-v3.2]
+  # 如果课程要求 zero-shot vs instruction-tuned，可在此配置模型分组并用 compare_model_groups.py 执行
+  zero_shot_models: [deepseek-chat]
+  instruction_tuned_models: [qwen-plus, deepseek-v3.2]

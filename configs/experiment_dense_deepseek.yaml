@@ -1,0 +1,9 @@
+retrieval:
+  type: dense
+
+generation:
+  model: deepseek-v3.2
+
+experiment:
+  name: exp_dense_deepseek
+
