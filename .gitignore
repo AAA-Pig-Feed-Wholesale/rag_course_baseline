@@ -9,7 +9,8 @@ __pycache__/
 !.env.example
 
 # RAG artifacts
-indexes/
+indexes/**
+!indexes/.gitkeep
 
 # Keep outputs/logs folder structure only
 outputs/**
