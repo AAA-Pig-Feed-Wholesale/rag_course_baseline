@@ -2,12 +2,14 @@
 
 ## Quick Add-on: Advanced Variant + FactScore-Lite
 
+---
+
 ### 1) Vanilla vs Self-RAG Lite
 
 - Config key: `generation.variant` in `configs/config.yaml`
 - Available values: `vanilla`, `self_rag_lite`
 
-Run comparison:
+**Run comparison:**
 
 ```powershell
 python scripts/compare_variants.py --config configs/config.yaml
@@ -19,7 +21,7 @@ python scripts/compare_variants.py --config configs/config.yaml
 - `experiment.zero_shot_models`
 - `experiment.instruction_tuned_models`
 
-Run comparison:
+**Run comparison:**
 
 ```powershell
 python scripts/compare_model_groups.py --config configs/config.yaml
@@ -27,22 +29,24 @@ python scripts/compare_model_groups.py --config configs/config.yaml
 
 ### 3) FactScore-style factuality (FactScore-Lite)
 
-Lexical mode (no API):
+**Lexical mode (no API):**
 
 ```powershell
 python scripts/evaluate_factscore.py --predictions outputs/<exp>/<run_id>/predictions.jsonl --method lexical
 ```
 
-LLM judge mode (uses API):
+**LLM judge mode (uses API):**
 
 ```powershell
 python scripts/evaluate_factscore.py --predictions outputs/<exp>/<run_id>/predictions.jsonl --method llm --config configs/config.yaml --judge-model qwen-plus
 ```
 
-Outputs:
+**Outputs:**
 - `factscore_lite_summary.json`
 - `factscore_lite_per_query.jsonl`
 - `factscore_lite_per_query.csv`
+
+---
 
 用于 CS6493 Topic 4 的课程项目基线框架：支持 `BM25` 与 `Dense(FAISS)` 检索，支持 `qwen-plus` 与 `deepseek-v3.2` 生成模型，支持配置化实验与日志复现。
 
